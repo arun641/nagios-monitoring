@@ -1,0 +1,5 @@
+# Example crontab for an on-prem node reporting to the cloud Nagios server.
+# Install with:  crontab -l | cat - nrdp-node.cron | crontab -
+#
+# Push passive check results every 5 minutes.
+*/5 * * * * NRDP_URL="https://nagios.example.com/nrdp/" NRDP_TOKEN="REPLACE_ME" /opt/nrdp/send_nrdp.sh >> /var/log/nrdp-node.log 2>&1
